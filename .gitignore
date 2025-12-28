@@ -1,0 +1,4 @@
+# Ignore build artifacts
+predictive_maintenance
+predictive_maintenance_rtos
+*.o
