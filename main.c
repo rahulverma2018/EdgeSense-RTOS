@@ -1,6 +1,7 @@
 #include "sensor/sensor.h"
 #include "processing/features.h"
 #include "utils/logger.h"
+#include "utils/delay.h"
 
 float sensor_buffer[SENSOR_BUFFER_SIZE];
 
@@ -19,7 +20,7 @@ int main(void)
         log_value("RMS", rms);
         log_value("PEAK", peak);
 
-        break; // for demo
+        delay_ms(1000); // 1 Hz reporting rate
     }
 
     return 0;
