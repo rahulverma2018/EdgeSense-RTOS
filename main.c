@@ -1,27 +1,20 @@
-#include "sensor/sensor.h"
-#include "processing/features.h"
-#include "utils/logger.h"
-#include "utils/delay.h"
+#include <pthread.h>
+#include "rtos/queue.h"
 
-float sensor_buffer[SENSOR_BUFFER_SIZE];
+extern void* sensor_thread(void*);
+extern void* logger_thread(void*);
 
 int main(void)
 {
-    sensor_init();
-    log_info("Predictive Maintenance System Started");
+    pthread_t sensor_t, logger_t;
 
-    while (1)
-    {
-        sensor_read(sensor_buffer, SENSOR_BUFFER_SIZE);
+    queue_init();
 
-        float rms = calculate_rms(sensor_buffer, SENSOR_BUFFER_SIZE);
-        float peak = calculate_peak(sensor_buffer, SENSOR_BUFFER_SIZE);
+    pthread_create(&sensor_t, NULL, sensor_thread, NULL);
+    pthread_create(&logger_t, NULL, logger_thread, NULL);
 
-        log_value("RMS", rms);
-        log_value("PEAK", peak);
-
-        delay_ms(1000); // 1 Hz reporting rate
-    }
+    pthread_join(sensor_t, NULL);
+    pthread_join(logger_t, NULL);
 
     return 0;
 }
